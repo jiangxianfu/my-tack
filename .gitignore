@@ -1,0 +1,38 @@
+# WeChat Mini Program
+node_modules/
+dist/
+build/
+*.log
+.env*
+
+# WeChat Developer Tools
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# WeChat Mini Program specific
+project.private.config.json
+.miniprogram-cli/
+
+# Audio assets (keep placeholder, ignore large audio files)
+# assets/audio/voice/*.mp3
+# assets/audio/wooden-fish/*.mp3
+
+# Development
+coverage/
+*.test.js
+*.spec.js

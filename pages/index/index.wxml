@@ -1,0 +1,122 @@
+<!-- pages/index/index.wxml - Main metronome page layout and UI components -->
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载音频资源...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:elif="{{errorMessage}}" class="error-container">
+    <text class="error-icon">⚠️</text>
+    <text class="error-message">{{errorMessage}}</text>
+    <button class="btn btn-primary mt-2" bindtap="initializePage">重试</button>
+  </view>
+
+  <!-- 主界面 -->
+  <view wx:else class="metronome-container fade-in">
+    
+    <!-- 节拍器显示区域 -->
+    <view class="tempo-display-section">
+      <view class="tempo-circle {{isPlaying ? 'pulse' : ''}}">
+        <text class="tempo-number">{{currentTempo}}</text>
+        <text class="tempo-unit">BPM</text>
+      </view>
+      <text class="tempo-description">{{tempoDescription}}</text>
+    </view>
+
+    <!-- 节拍指示器 -->
+    <view class="beat-indicator-section">
+      <view class="beat-dots">
+        <view wx:for="{{beatsPerMeasure}}" wx:key="index" 
+              class="beat-dot {{displayBeat === (index + 1) ? 'active' : ''}}" 
+              data-beat="{{index + 1}}">
+        </view>
+      </view>
+      <view class="session-stats">
+        <text class="beat-count">节拍: {{displayBeat}}/{{beatsPerMeasure}}</text>
+        <text class="timing-accuracy">精度: {{timingAccuracy}}%</text>
+      </view>
+    </view>
+
+    <!-- 控制按钮区域 -->
+    <view class="controls-section">
+      <!-- 播放/停止按钮 -->
+      <button 
+        class="play-button-mini {{isPlaying ? 'playing' : 'stopped'}}"
+        bindtap="onTapPlay"
+      >
+        <text class="play-icon-mini">{{isPlaying ? '⏸️' : '▶️'}}</text>
+        <text class="play-text-mini">{{isPlaying ? '停止' : '开始'}}</text>
+      </button>
+    </view>
+
+    <!-- 节拍调节区域 -->
+    <view class="tempo-control-section card">
+      <text class="section-title">节拍控制</text>
+      
+      <view class="tempo-slider-container">
+        <button class="tempo-btn" bindtap="decrementTempo" data-change="-1">-</button>
+        <slider 
+          class="tempo-slider"
+          min="40"
+          max="200" 
+          value="{{currentTempo}}"
+          step="1"
+          activeColor="#667eea"
+          backgroundColor="rgba(255,255,255,0.2)"
+          bindchange="onTempoChange"
+        />
+        <button class="tempo-btn" bindtap="incrementTempo" data-change="1">+</button>
+      </view>
+      
+      <!-- 节拍数控制 -->
+      <view class="beats-control-container">
+        <text class="beats-label">每小节节拍数：{{beatsPerMeasure}}</text>
+        <view class="beats-buttons">
+          <button class="beats-btn {{beatsPerMeasure === 2 ? 'active' : ''}}" bindtap="setBeatsPerMeasure" data-beats="2">2拍</button>
+          <button class="beats-btn {{beatsPerMeasure === 3 ? 'active' : ''}}" bindtap="setBeatsPerMeasure" data-beats="3">3拍</button>
+          <button class="beats-btn {{beatsPerMeasure === 4 ? 'active' : ''}}" bindtap="setBeatsPerMeasure" data-beats="4">4拍</button>
+          <button class="beats-btn {{beatsPerMeasure === 6 ? 'active' : ''}}" bindtap="setBeatsPerMeasure" data-beats="6">6拍</button>
+        </view>
+      </view>
+      
+      <view class="tempo-presets">
+        <button class="preset-btn" bindtap="setPresetTempo" data-tempo="60">慢 60</button>
+        <button class="preset-btn" bindtap="setPresetTempo" data-tempo="120">中 120</button>
+        <button class="preset-btn" bindtap="setPresetTempo" data-tempo="180">快 180</button>
+      </view>
+    </view>
+
+    <!-- 声音选择区域 -->
+    <view class="sound-control-section card">
+      <text class="section-title">声音选择</text>
+      
+      <view class="sound-options">
+        <button 
+          class="sound-option {{soundType === 'voice' ? 'active' : ''}}"
+          bindtap="onSoundTypeChange" 
+          data-type="voice"
+        >
+          <text class="sound-icon">🗣️</text>
+          <text class="sound-label">人声计数</text>
+        </button>
+        
+        <button 
+          class="sound-option {{soundType === 'wooden-fish' ? 'active' : ''}}"
+          bindtap="onSoundTypeChange" 
+          data-type="wooden-fish"
+        >
+          <text class="sound-icon">🥢</text>
+          <text class="sound-label">木鱼声</text>
+        </button>
+      </view>
+    </view>
+
+  </view>
+  
+  <!-- Footer -->
+  <view class="footer">
+    <text class="footer-text">Steven v1.0.0</text>
+  </view>
+</view>

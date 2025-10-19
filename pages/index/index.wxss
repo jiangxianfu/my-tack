@@ -1,0 +1,380 @@
+/* pages/index/index.wxss - Main metronome page styling */
+
+.container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20rpx 20rpx 40rpx 20rpx; /* 减少底部空白，确保所有内容可见 */
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(255, 255, 255, 0.3);
+  border-top: 6rpx solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 32rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+}
+
+/* 错误状态 */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+}
+
+.error-message {
+  color: #ffffff;
+  font-size: 32rpx;
+  margin-bottom: 32rpx;
+  max-width: 600rpx;
+}
+
+/* 主容器 */
+.metronome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48rpx;
+}
+
+/* 节拍器显示区域 */
+.tempo-display-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10rpx; /* 进一步减少顶部间距 */
+}
+
+.tempo-circle {
+  width: 180rpx; /* 进一步缩小圆圈 */
+  height: 180rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.tempo-circle.pulse {
+  animation: tempoPulse 0.6s ease-in-out;
+  box-shadow: 0 20rpx 60rpx rgba(255, 255, 255, 0.3);
+}
+
+@keyframes tempoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.tempo-number {
+  font-size: 72rpx; /* 减小字体以匹配更小的圆圈 */
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.tempo-unit {
+  font-size: 20rpx; /* 也减小单位字体 */
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 6rpx; /* 减少间距 */
+}
+
+.tempo-description {
+  margin-top: 16rpx; /* 减少顶部间距 */
+  font-size: 26rpx; /* 稍微减小字体 */
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 节拍指示器 */
+.beat-indicator-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx; /* 进一步减少间距 */
+}
+
+.beat-dots {
+  display: flex;
+  gap: 32rpx;
+}
+
+.beat-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.2s ease;
+}
+
+.beat-dot.active {
+  background: #ffffff;
+  box-shadow: 0 0 20rpx rgba(255, 255, 255, 0.8);
+  transform: scale(1.2);
+}
+
+.beat-count {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.session-stats {
+  display: flex;
+  gap: 32rpx;
+  align-items: center;
+}
+
+.timing-accuracy {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 控制按钮 */
+.controls-section {
+  margin: 10rpx 0; /* 大幅减少上下margin */
+}
+
+.play-button-mini {
+  min-width: 120rpx; /* 保证最小触摸区域 */
+  height: 64rpx; /* 较小的高度 */
+  padding: 12rpx 24rpx; /* 增加内边距确保好按 */
+  background: transparent; /* 透明背景 */
+  border: 3rpx solid rgba(255, 255, 255, 0.4); /* 边框 */
+  border-radius: 32rpx; /* 圆角矩形 */
+  display: flex;
+  flex-direction: row; /* 水平排列 */
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx; /* 图标和文字之间的间距 */
+  transition: all 0.2s ease;
+}
+
+.play-button-mini:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.1); /* 按下时的轻微背景 */
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.play-button-mini.playing {
+  border-color: rgba(255, 107, 107, 0.6); /* 播放状态下的红色边框 */
+}
+
+.play-button-mini.playing:active {
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.play-icon-mini {
+  font-size: 28rpx; /* 适中的图标大小 */
+  color: #ffffff;
+}
+
+.play-text-mini {
+  font-size: 24rpx; /* 清晰可读的文字 */
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.play-button.playing .play-text {
+  color: #ffffff;
+}
+
+/* 控制面板 */
+.card {
+  width: 100%;
+  max-width: 680rpx;
+  margin: 0 auto;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+/* 节拍控制 */
+.tempo-control-section {
+  padding: 10rpx 40rpx; /* 大幅减少上下padding */
+}
+
+.tempo-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.tempo-btn {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tempo-btn:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tempo-slider {
+  flex: 1;
+  margin: 0 16rpx;
+}
+
+.tempo-presets {
+  display: flex;
+  justify-content: space-around;
+  gap: 24rpx;
+}
+
+.preset-btn {
+  flex: 1;
+  height: 72rpx;
+  border-radius: 36rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 28rpx;
+}
+
+.preset-btn:active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* 节拍数控制 */
+.beats-control-container {
+  margin: 12rpx 0; /* 进一步减少margin */
+  padding: 10rpx; /* 大幅减少padding */
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.beats-label {
+  display: block;
+  color: #ffffff;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.beats-buttons {
+  display: flex;
+  gap: 16rpx;
+}
+
+.beats-btn {
+  flex: 1;
+  height: 64rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 26rpx;
+  transition: all 0.2s ease;
+}
+
+.beats-btn:active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.beats-btn.active {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4rpx 12rpx rgba(255, 255, 255, 0.2);
+}
+
+/* 声音控制 */
+.sound-control-section {
+  padding: 10rpx 40rpx; /* 大幅减少上下padding */
+}
+
+.sound-options {
+  display: flex;
+  gap: 32rpx;
+}
+
+.sound-option {
+  flex: 1;
+  height: 120rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  transition: all 0.2s ease;
+}
+
+.sound-option:active {
+  transform: scale(0.98);
+}
+
+.sound-option.active {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8rpx 24rpx rgba(255, 255, 255, 0.2);
+}
+
+.sound-icon {
+  font-size: 40rpx;
+}
+
+.sound-label {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40rpx 20rpx 20rpx 20rpx;
+  margin-top: 40rpx;
+}
+
+.footer-text {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 24rpx;
+  font-weight: 300;
+  letter-spacing: 2rpx;
+}

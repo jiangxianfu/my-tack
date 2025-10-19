@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音频资源获取助手 - 节拍器项目</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; text-align: center; }
+        h2 { color: #34495e; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .method-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .method-card h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+        .pros { color: #27ae60; }
+        .cons { color: #e74c3c; }
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .btn:hover { background: #2980b9; }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .file-list {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .specs {
+            background: #f1f8ff;
+            border: 1px solid #c8e1ff;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 音频资源获取助手</h1>
+        <p style="text-align: center; color: #666;">为您的微信小程序节拍器项目获取音频文件</p>
+
+        <div class="warning">
+            <strong>⚠️ 重要提醒:</strong> 当前项目中的音频文件是占位符，需要替换为实际的MP3文件才能正常播放。
+        </div>
+
+        <h2>📋 需要的文件</h2>
+        <div class="file-list">
+assets/audio/voice/1.mp3 - 中文"一"(yī)发音<br>
+assets/audio/voice/2.mp3 - 中文"二"(èr)发音<br>
+assets/audio/voice/3.mp3 - 中文"三"(sān)发音<br>
+assets/audio/voice/4.mp3 - 中文"四"(sì)发音<br>
+assets/audio/wooden-fish/beat.mp3 - 木鱼敲击声
+        </div>
+
+        <h2>🛠️ 音频规格要求</h2>
+        <div class="specs">
+            <strong>格式:</strong> MP3<br>
+            <strong>时长:</strong> 0.3-0.5秒<br>
+            <strong>大小:</strong> 每个文件 < 50KB<br>
+            <strong>采样率:</strong> 44.1kHz (推荐)<br>
+            <strong>质量:</strong> 清晰发音，无杂音
+        </div>
+
+        <h2>🔧 获取方法</h2>
+
+        <div class="method-card">
+            <h3>方法1: 在线文字转语音 (推荐)</h3>
+            <p><span class="pros">✅ 优点:</span> 简单快速，标准发音</p>
+            <p><span class="cons">❌ 缺点:</span> 机器合成音</p>
+            <p><strong>步骤:</strong></p>
+            <ol>
+                <li>访问百度语音合成: <a href="https://tts.baidu.com/" target="_blank" class="btn">打开百度TTS</a></li>
+                <li>分别输入"一"、"二"、"三"、"四"</li>
+                <li>选择"普通话"语音</li>
+                <li>下载MP3文件</li>
+                <li>重命名为对应的文件名</li>
+            </ol>
+        </div>
+
+        <div class="method-card">
+            <h3>方法2: 录制真人发音</h3>
+            <p><span class="pros">✅ 优点:</span> 自然真实，可定制</p>
+            <p><span class="cons">❌ 缺点:</span> 需要录音设备</p>
+            <p><strong>推荐工具:</strong></p>
+            <a href="https://www.audacityteam.org/" target="_blank" class="btn">下载 Audacity</a>
+            <p><strong>录音要点:</strong></p>
+            <ul>
+                <li>清晰发音，语速适中</li>
+                <li>录制后剪辑到0.3秒</li>
+                <li>导出为MP3格式</li>
+            </ul>
+        </div>
+
+        <div class="method-card">
+            <h3>方法3: 免费音效库</h3>
+            <p><span class="pros">✅ 优点:</span> 专业品质，版权清晰</p>
+            <p><span class="cons">❌ 缺点:</span> 需要注册，选择有限</p>
+            <p><strong>推荐网站:</strong></p>
+            <a href="https://freesound.org/" target="_blank" class="btn">Freesound</a>
+            <a href="https://zapsplat.com/" target="_blank" class="btn">Zapsplat</a>
+            <p>搜索关键词: "wood block", "percussion", "chinese voice"</p>
+        </div>
+
+        <div class="method-card">
+            <h3>方法4: AI语音生成</h3>
+            <p><span class="pros">✅ 优点:</span> 高品质，多样化</p>
+            <p><span class="cons">❌ 缺点:</span> 部分服务收费</p>
+            <p><strong>推荐服务:</strong></p>
+            <a href="https://elevenlabs.io/" target="_blank" class="btn">ElevenLabs</a>
+            <a href="https://murf.ai/" target="_blank" class="btn">Murf AI</a>
+            <p>选择中文语音，输入数字文本生成</p>
+        </div>
+
+        <h2>⚡ 快速测试方案</h2>
+        <div class="method-card">
+            <h3>临时解决方案</h3>
+            <p>如果急需测试，可以:</p>
+            <ol>
+                <li>下载任意短促的"滴"声或"咔嗒"声</li>
+                <li>复制5份，分别重命名为 1.mp3, 2.mp3, 3.mp3, 4.mp3, beat.mp3</li>
+                <li>放入对应目录进行功能测试</li>
+                <li>后续替换为正式音频</li>
+            </ol>
+            <p><strong>测试音频下载:</strong></p>
+            <a href="https://www.soundjay.com/misc/beep-07a.wav" target="_blank" class="btn">下载测试音效</a>
+        </div>
+
+        <h2>📱 微信小程序兼容性</h2>
+        <div class="specs">
+            <strong>支持格式:</strong> MP3, M4A, AAC, WAV<br>
+            <strong>推荐格式:</strong> MP3 (兼容性最好)<br>
+            <strong>文件大小:</strong> 单个文件建议 < 100KB<br>
+            <strong>注意事项:</strong> 测试时请在真机上验证音频播放效果
+        </div>
+
+        <h2>🔄 替换步骤</h2>
+        <ol>
+            <li>获取音频文件后，确保文件名正确</li>
+            <li>将文件复制到对应的项目目录</li>
+            <li>在微信开发者工具中刷新项目</li>
+            <li>测试音频播放功能</li>
+            <li>根据需要调整音量和音质</li>
+        </ol>
+
+        <div class="warning">
+            <strong>💡 提示:</strong> 完成音频文件替换后，建议在不同设备上测试音频播放效果，确保兼容性。
+        </div>
+    </div>
+</body>
+</html>
